@@ -57,6 +57,10 @@ body.register,.register main{gap:4px}
 .register .audience-total span{font-size:14px}
 .register .audience-total strong{font-size:clamp(48px,11dvh,112px);line-height:1.05;letter-spacing:-2px;max-width:100%;font-variant-numeric:tabular-nums;text-align:center}
 @media(max-height:650px){.register .audience-total{padding:4px;flex-basis:72px;margin:2px -4px}.register .audience-total span{font-size:12px}.register .audience-total strong{font-size:48px}}
+.register section .line{flex:1 0 50px;max-height:none}
+.register .audience-total{flex:0 0 auto;min-height:0;margin:5px -4px;padding:10px 6px}
+.register .audience-total strong{font-size:clamp(48px,9dvh,80px)}
+@media(max-height:650px){.register .audience-total{flex-basis:auto;padding:5px}.register .audience-total strong{font-size:48px}}
 </style>
 <aside id="install-panel"><h2>安装离线收银</h2><p>首次安装需联网。安装完成后，从 iPhone 主屏幕打开，订单和库存只保存在这部手机。</p><div id="install-state" role="status">正在准备离线文件…</div><ol><li>用 Safari 打开本页。</li><li>点击分享按钮，选择“添加到主屏幕”。</li><li>如出现“作为网页 App 打开”，请开启，再点“添加”。</li><li>从主屏幕打开“离线收银”。</li></ol><p>请等到显示“离线文件已就绪”再添加。</p><button onclick="prepareOffline()">重新准备离线文件</button><button onclick="closeInstaller()">进入本机账本</button><small>账本不会自动同步到其他手机。建议在商品管理页定期导出完整 JSON 备份。清除网站数据会删除本机记录。请勿使用无痕浏览。</small></aside><header><h1>周边售卖 · 离线</h1><small id=status></small></header><div id=warning></div><nav id=tabs></nav><main id=app><section style="padding:18px">当前预览未运行收银脚本。请在 iPhone 的 Safari 中打开电脑提供的局域网网址，或在电脑上用浏览器打开此文件。</section></main><footer id=bar></footer><div hidden id=toast role=status></div>
 <script>/*! xlsx.js (C) 2013-present SheetJS -- http://sheetjs.com */
@@ -339,7 +343,7 @@ async function prepareOffline(){
  if(!('serviceWorker' in navigator))throw Error('请通过 Safari 的 HTTPS 安装页打开。')
  await navigator.serviceWorker.register('./sw.js',{scope:'./'})
  await navigator.serviceWorker.ready
- const cache=await caches.open('merch-offline-iphone-v2')
+ const cache=await caches.open('merch-offline-iphone-v3')
  if(!await cache.match(new URL('./index.html',location.href).href))throw Error('文件尚未缓存，请联网重试。')
  el.textContent='离线文件已就绪。可以添加到主屏幕。'
  if(isStandalone())closeInstaller()
